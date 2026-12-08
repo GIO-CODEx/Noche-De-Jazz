@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nocturno & Brasa es un speakeasy en Roma Norte: alta cocina, street food de autor, coctelería clásica y de la casa, y jazz en vivo.">
+  <meta name="theme-color" content="#0D0A08">
+  <title>Nocturno &amp; Brasa · Speakeasy de brasa y jazz</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230D0A08' width='32' height='32' rx='8'/%3E%3Cpath fill='%23D99B26' d='M16 5c2.2 4.2 6.2 6.4 6.2 11.2a6.2 6.2 0 1 1-12.4 0C9.8 11.4 13.8 9.2 16 5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Paleta y tipografía del speakeasy. Tailwind por CDN, sin build. */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: "#0D0A08",
+            mahogany: "#1C140F",
+            ember: "#2A1C14",
+            amber: "#D99B26",
+            gold: "#F5C76B",
+            cream: "#F3ECE4"
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', "Georgia", "serif"],
+            sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"]
+          },
+          boxShadow: {
+            glow: "0 0 40px rgba(217, 155, 38, 0.22)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    ::selection { background: #D99B26; color: #0D0A08; }
+    html { scroll-behavior: smooth; }
+    body { background: #0D0A08; }
+
+    /* Grano de película: calidez, sin tapar clics. */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      opacity: 0.16;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/></svg>");
+    }
+
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+
+    .marquee-track { animation: marquee 38s linear infinite; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #F5C76B;
+      animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+      opacity: 0.6;
+    }
+    @keyframes ping {
+      75%, 100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    .field[aria-invalid="true"],
+    fieldset[aria-invalid="true"] .choice {
+      border-color: #E7B2A0;
+    }
+
+    .schedule.is-today {
+      border-color: rgba(245, 199, 107, 0.55);
+      background: rgba(217, 155, 38, 0.08);
+      box-shadow: 0 0 32px rgba(217, 155, 38, 0.08);
+    }
+
+    #navbar.is-scrolled {
+      background: rgba(13, 10, 8, 0.9);
+      border-color: rgba(245, 199, 107, 0.22);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marquee-track,
+      .live-dot::after { animation: none; }
+      .card-photo { transition: none; }
+    }
+  </style>
+</head>
+<body class="font-sans text-cream antialiased">
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-night">Saltar al contenido</a>
+
+  <!-- Navegación fija, translúcida -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-night/45 backdrop-blur-xl transition-colors duration-300">
+    <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <a href="#inicio" class="group flex min-w-0 items-center gap-3">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gold/40 bg-amber/10 text-gold shadow-glow transition group-hover:border-gold">
+          <i class="fa-solid fa-fire" aria-hidden="true"></i>
+        </span>
+        <span class="min-w-0">
+          <span class="block truncate font-display text-lg leading-none tracking-wide sm:text-xl">Nocturno</span>
+          <span class="mt-1 block text-[10px] uppercase tracking-[0.32em] text-gold">&amp; Brasa</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm text-cream/75 md:flex" aria-label="Principal">
+        <a data-nav href="#inicio" class="transition hover:text-gold">Inicio</a>
+        <a data-nav href="#carta" class="transition hover:text-gold">La Carta</a>
+        <a data-nav href="#barra" class="transition hover:text-gold">Barra &amp; Coctelería</a>
+        <a data-nav href="#jazz" class="transition hover:text-gold">Jazz &amp; Eventos</a>
+        <a data-nav href="#reservas" class="transition hover:text-gold">Reservas</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#reservas" class="rounded-full bg-amber px-3.5 py-2.5 text-xs font-semibold text-night shadow-glow transition hover:bg-gold sm:px-5 sm:text-sm">Reservar Mesa</a>
+        <details id="menu-movil" class="relative md:hidden">
+          <summary class="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-cream/15 bg-mahogany/80 text-cream" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+            <i class="fa-solid fa-xmark icon-close hidden" aria-hidden="true"></i>
+          </summary>
+          <nav class="absolute right-0 top-14 w-[min(calc(100vw-2rem),18rem)] rounded-2xl border border-gold/20 bg-mahogany/95 p-2 shadow-2xl backdrop-blur-xl" aria-label="Móvil">
+            <a data-nav href="#inicio" class="block rounded-xl px-4 py-3 text-sm hover:bg-white/5">Inicio</a>
+            <a data-nav href="#carta" class="block rounded-xl px-4 py-3 text-sm hover:bg-white/5">La Carta</a>
+            <a data-nav href="#barra" class="block rounded-xl px-4 py-3 text-sm hover:bg-white/5">Barra &amp; Coctelería</a>
+            <a data-nav href="#jazz" class="block rounded-xl px-4 py-3 text-sm hover:bg-white/5">Jazz &amp; Eventos</a>
+            <a data-nav href="#reservas" class="block rounded-xl px-4 py-3 text-sm hover:bg-white/5">Reservas</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Hero -->
+    <section id="inicio" class="relative flex min-h-[100svh] scroll-mt-24 items-end overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#4a3018,#0D0A08_58%)]" aria-hidden="true"></div>
+      <img
+        src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=2000&q=75"
+        alt=""
+        class="absolute inset-0 h-full w-full object-cover opacity-45"
+        fetchpriority="high"
+        onerror="this.remove()"
+      >
+      <div class="absolute inset-0 bg-gradient-to-b from-night/55 via-night/72 to-night" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -left-16 top-28 h-72 w-72 rounded-full bg-amber/25 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute right-0 top-1/3 h-80 w-80 rounded-full bg-gold/10 blur-3xl" aria-hidden="true"></div>
+      <p class="pointer-events-none absolute -right-4 bottom-16 hidden select-none font-display text-[10rem] leading-none text-cream/[0.04] lg:block" aria-hidden="true">NB</p>
+
+      <div class="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-32 sm:px-6 sm:pb-20">
+        <p class="mb-5 text-[11px] uppercase tracking-[0.32em] text-gold">Roma Norte · Speakeasy</p>
+        <div id="indicador-vivo" class="mb-6 inline-flex max-w-full items-center gap-3 rounded-full border border-gold/30 bg-night/55 px-3 py-2 pr-4 backdrop-blur-md sm:px-4">
+          <span class="live-dot relative h-2.5 w-2.5 shrink-0 rounded-full bg-gold" aria-hidden="true"></span>
+          <span id="badge-vivo" class="text-left text-xs leading-snug text-cream sm:text-sm">Música en vivo hoy: Piano &amp; Jazz - 21:00 hrs</span>
+        </div>
+        <h1 class="max-w-4xl font-display text-[2.65rem] font-medium leading-[1.02] sm:text-6xl lg:text-7xl">
+          La calle, elevada.<br>
+          <span class="italic text-gold">El jazz, al fuego.</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-cream/80 sm:text-lg">
+          Alta cocina y street food de autor, coctelería clásica y de la casa, en un salón íntimo donde el piano marca la noche.
+        </p>
+        <p id="programa-hoy" class="mt-3 text-sm text-gold/90"></p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="#carta" class="inline-flex items-center justify-center gap-2 rounded-full bg-cream px-6 py-3.5 text-sm font-semibold text-night transition hover:bg-gold">
+            Ver Carta <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+          </a>
+          <a href="#reservas" class="inline-flex items-center justify-center gap-2 rounded-full border border-cream/25 px-6 py-3.5 text-sm font-semibold text-cream transition hover:border-gold hover:text-gold">
+            Reservar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinta de atmósfera -->
+    <div class="overflow-hidden border-y border-gold/15 bg-mahogany/70 py-3" aria-hidden="true">
+      <div class="marquee-track flex w-max">
+        <p class="flex gap-8 px-4 text-[11px] uppercase tracking-[0.34em] text-gold/80">
+          <span>Brasa lenta</span><span>Mezcal de olla</span><span>Piano en vivo</span><span>Calle de autor</span><span>Coctelería</span><span>Jazz de cámara</span><span>Luz ámbar</span><span>Madera oscura</span>
+        </p>
+        <p class="flex gap-8 px-4 text-[11px] uppercase tracking-[0.34em] text-gold/80">
+          <span>Brasa lenta</span><span>Mezcal de olla</span><span>Piano en vivo</span><span>Calle de autor</span><span>Coctelería</span><span>Jazz de cámara</span><span>Luz ámbar</span><span>Madera oscura</span>
+        </p>
+      </div>
+    </div>
+
+    <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6" aria-labelledby="pilares-titulo">
+      <h2 id="pilares-titulo" class="sr-only">La experiencia</h2>
+      <ul class="grid gap-3 md:grid-cols-3">
+        <li class="rounded-2xl border border-cream/10 bg-mahogany/80 p-5">
+          <i class="fa-solid fa-fire text-gold" aria-hidden="true"></i>
+          <h3 class="mt-3 font-display text-2xl">Brasa lenta</h3>
+          <p class="mt-2 text-sm leading-relaxed text-cream/70">Fuego bajo, glaseados oscuros y el tiempo como ingrediente. La alta cocina sale de la misma parrilla.</p>
+        </li>
+        <li class="rounded-2xl border border-cream/10 bg-mahogany/80 p-5">
+          <i class="fa-solid fa-utensils text-gold" aria-hidden="true"></i>
+          <h3 class="mt-3 font-display text-2xl">Calle de autor</h3>
+          <p class="mt-2 text-sm leading-relaxed text-cream/70">Taco, smash y bao con producto de salón. Lo callejero, sin perder la esquina.</p>
+        </li>
+        <li class="rounded-2xl border border-cream/10 bg-mahogany/80 p-5">
+          <i class="fa-solid fa-music text-gold" aria-hidden="true"></i>
+          <h3 class="mt-3 font-display text-2xl">Piano en vivo</h3>
+          <p class="mt-2 text-sm leading-relaxed text-cream/70">Jazz cerca de la mesa. Sin tarima de estadio: el instrumento está en la sala.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Carta: pestañas Gourmet / Street / Postres -->
+    <section id="carta" class="scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="carta-titulo">
+      <div class="mx-auto max-w-6xl">
+        <p class="text-[11px] uppercase tracking-[0.32em] text-gold">01 — La carta</p>
+        <div class="mt-3 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <h2 id="carta-titulo" class="font-display text-4xl leading-tight sm:text-6xl">El fuego, en dos registros.</h2>
+          <p class="max-w-md text-sm leading-relaxed text-cream/70 sm:text-base">Dos fuegos, una sala. Lo gourmet y lo callejero salen de la misma brasa. Elige cómo quieres sentarte a la mesa.</p>
+        </div>
+
+        <div role="tablist" aria-label="Categorías de la carta" class="mt-10 flex gap-2 overflow-x-auto pb-2">
+          <button type="button" role="tab" id="tab-gourmet" aria-controls="panel-gourmet" aria-selected="true" tabindex="0" data-tab="gourmet" class="tab shrink-0 rounded-full border border-amber bg-amber px-4 py-2.5 text-sm font-semibold text-night">Alta Cocina (Gourmet)</button>
+          <button type="button" role="tab" id="tab-calle" aria-controls="panel-calle" aria-selected="false" tabindex="-1" data-tab="calle" class="tab shrink-0 rounded-full border border-cream/15 px-4 py-2.5 text-sm font-semibold text-cream/80">Callejero de Autor (Street Food)</button>
+          <button type="button" role="tab" id="tab-postres" aria-controls="panel-postres" aria-selected="false" tabindex="-1" data-tab="postres" class="tab shrink-0 rounded-full border border-cream/15 px-4 py-2.5 text-sm font-semibold text-cream/80">Postres</button>
+        </div>
+
+        <div class="mt-6">
+          <div role="tabpanel" id="panel-gourmet" aria-labelledby="tab-gourmet" data-panel="gourmet" class="grid gap-5 sm:grid-cols-2">
+            <article class="flex h-full flex-col overflow-hidden rounded-3xl border border-cream/10 bg-mahogany">
+              <div class="relative h-52 bg-[radial-gradient(circle_at_30%_20%,#6a4520,#1C140F_55%,#0D0A08)]">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=75" alt="Costilla glaseada al fuego, con hueso y brillo de caramelo" class="card-photo absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" onerror="this.remove()">
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-[11px] uppercase tracking-wider text-gold">Recomendado del Chef</span>
+                </div>
+                <h3 class="mt-3 font-display text-2xl">Costilla Medianoche</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-cream/70">Costilla de res 48 horas, glaseado de piloncillo y café, mantequilla de tuétano y cebollín quemado.</p>
+                <p class="mt-5 font-display text-2xl text-gold">$485 <span class="font-sans text-xs tracking-wider text-cream/50">MXN</span></p>
+              </div>
+            </article>
+
+            <article class="flex h-full flex-col overflow-hidden rounded-3xl border border-cream/10 bg-mahogany">
+              <div class="relative h-52 bg-[radial-gradient(circle_at_30%_20%,#6a4520,#1C140F_55%,#0D0A08)]">
+                <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=75" alt="Atún sellado con verdes y cítricos en plato oscuro" class="card-photo absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" onerror="this.remove()">
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 class="font-display text-2xl">Atún a la Luz de Vela</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-cream/70">Atún aleta amarilla apenas sellado, costra de sésamo negro, ceniza cítrica y seda de aguacate.</p>
+                <p class="mt-5 font-display text-2xl text-gold">$420 <span class="font-sans text-xs tracking-wider text-cream/50">MXN</span></p>
+              </div>
+            </article>
+
+            <article class="flex h-full flex-col overflow-hidden rounded-3xl border border-cream/10 bg-mahogany">
+              <div class="relative h-52 bg-[radial-gradient(circle_at_30%_20%,#6a4520,#1C140F_55%,#0D0A08)]">
+                <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=900&q=75" alt="Pato laqueado con higo asado y salsa oscura" class="card-photo absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" onerror="this.remove()">
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border border-[#E7B2A0]/50 px-2.5 py-1 text-[11px] uppercase tracking-wider text-[#F0C2B0]">Picante</span>
+                </div>
+                <h3 class="mt-3 font-display text-2xl">Pato Laqueado al Mezcal</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-cream/70">Pechuga laqueada, miel de chile ahumado, higo asado y una reducción corta de mezcal.</p>
+                <p class="mt-5 font-display text-2xl text-gold">$510 <span class="font-sans text-xs tracking-wider text-cream/50">MXN</span></p>
+              </div>
+            </article>
+
+            <article class="flex h-full flex-col overflow-hidden rounded-3xl border border-cream/10 bg-mahogany">
+              <div class="relative h-52 bg-[radial-gradient(circle_at_30%_20%,#6a4520,#1C140F_55%,#0D0A08)]">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=75" alt="Risotto cremoso de maíz con hierbas y aceite" class="card-photo absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" onerror="this.remove()">
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border border-cream/25 px-2.5 py-1 text-[11px] uppercase tracking-wider text-cream/80">Para compartir</span>
+                </div>
+                <h3 class="mt-3 font-display text-2xl">Risotto de Cacahuazintle</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-cream/70">Maíz ancestral, emulsión de elote tatemado, cotija añejo y un hilo de aceite de trufa.</p>
+                <p class="mt-5 font-display text-2xl text-gold">$390 <span class="font-sans text-xs tracking-wider text-cream/50">MXN</span></p>
+              </div>
+            </article>
+          </div>
+
+          <div role="tabpanel" id="panel-calle" aria-labelledby="tab-calle" data-panel="calle" hidden class="grid gap-5 sm:grid-cols-2">
+            <article class="flex h-full flex-col overflow-hidden rounded-3xl border border-cream/10 bg-mahogany">
+              <div class="relative h-52 bg-[radial-gradient(circle_at_30%_20%,#6a4520,#1C140F_55%,#0D0A08)]">
+                <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=900&q=75" alt="Tacos de carne al carbón con cebolla y cilantro" class="card-photo absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" onerror="this.remove()">
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border border-cream/25 px-2.5 py-1 text-[11px] uppercase tracking-wider text-cream/80">Para compartir</span>
+                </div>
+                <h3 class="mt-3 font-display text-2xl">Taco Esquina</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-cream/70">Ribeye al carbón, tuétano y cebolla encurtida sobre tortilla de maíz azul. Orden de tres.</p>
+                <p class="mt-5 font-display text-2xl text-gold">$195 <span class="font-sans text-xs tracking-wider text-cream/50">MXN</span></p>
+              </div>
+            </article>
+
+            <article class="flex h-full flex-col overflow-hidden rounded-3xl border border-cream/10 bg-mahogany">
+              <div class="relative h-52 bg-[radial-gradient(circle_at_30%_20%,#6a4520,#1C140F_55%,#0D0A08)]">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=75" alt="Hamburguesa smash con queso fundido y pan brioche" class="card-photo absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" onerror="this.remove()">
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-[11px] uppercase tracking-wider text-gold">Recomendado del Chef</span>
+                </div>
+                <h3 class="mt-3 font-display text-2xl">Smash Neón Ámbar</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-cream/70">Wagyu smash, brioche tostado en mantequilla, salsa secreta de la casa y pepinillos fríos.</p>
+                <p class="mt-5 font-display text-2xl text-gold">$265 <span class="font-sans text-xs tracking-wider text-cream/50">MXN</span></p>
+              </div>
+            </article>
+
+            <article class="flex h-full flex-col overflow-hidden rounded-3xl border border-cream/10 bg-mahogany">
+              <div class="relative h-52 bg-[radial-gradient(circle_at_30%_20%,#6a4520,#1C140F_55%,#0D0A08)]">
+                <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=75" alt="Bao de cerdo braseado al vapor" class="card-photo absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" onerror="this.remove()">
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border border-[#E7B2A0]/50 px-2.5 py-1 text-[11px] uppercase tracking-wider text-[#F0C2B0]">Picante</span>
+                </div>
+                <h3 class="mt-3 font-display text-2xl">Bao de Brasa</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-cream/70">Cerdo braseado, chipotle dulce, tamarindo y hierbas. Pan al vapor, centro oscuro.</p>
+                <p class="mt-5 font-display text-2xl text-gold">$185 <span class="font-sans text-xs tracking-wider text-cream/50">MXN</span></p>
+              </div>
+            </article>
+
+            <article class="flex h-full flex-col overflow-hidden rounded-3xl border border-cream/10 bg-mahogany">
+              <div class="relative h-52 bg-[radial-gradient(circle_at_30%_20%,#6a4520,#1C140F_55%,#0D0A08)]">
+                <img src="https://images.unsplash.com/photo-1615870216519-2f9fa575fa5c?auto=format&fit=crop&w=900&q=75" alt="Elote y antojitos para compartir en mesa de madera" class="card-photo absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" onerror="this.remove()">
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border border-cream/25 px-2.5 py-1 text-[11px] uppercase tracking-wider text-cream/80">Para compartir</span>
+                </div>
+                <h3 class="mt-3 font-display text-2xl">Elote de Salón</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-cream/70">Grano tostado, cotija, chile de árbol, mantequilla de avellana y hoja de lima.</p>
+                <p class="mt-5 font-display text-2xl text-gold">$145 <span class="font-sans text-xs tracking-wider text-cream/50">MXN</span></p>
+              </div>
+            </article>
+          </div>
+
+          <div role="tabpanel" id="panel-postres" aria-labelledby="tab-postres" data-panel="postres" hidden class="grid gap-5 sm:grid-cols-2">
+            <article class="flex h-full flex-col overflow-hidden rounded-3xl border border-cream/10 bg-mahogany">
+              <div class="relative h-52 bg-[radial-gradient(circle_at_30%_20%,#6a4520,#1C140F_55%,#0D0A08)]">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=75" alt="Flan cremoso con caramelo oscuro" class="card-photo absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" onerror="this.remove()">
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 class="font-display text-2xl">Flan de Olla Quemada</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-cream/70">Café de olla, caramelo amargo y una crema fría que corta el dulce.</p>
+                <p class="mt-5 font-display text-2xl text-gold">$165 <span class="font-sans text-xs tracking-wider text-cream/50">MXN</span></p>
+              </div>
+            </article>
+
+            <article class="flex h-full flex-col overflow-hidden rounded-3xl border border-cream/10 bg-mahogany">
+              <div class="relative h-52 bg-[radial-gradient(circle_at_30%_20%,#6a4520,#1C140F_55%,#0D0A08)]">
+                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=75" alt="Brownie de chocolate intenso con sal" class="card-photo absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" onerror="this.remove()">
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 class="font-display text-2xl">Brownie de Agave Ahumado</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-cream/70">Chocolate 70%, sal marina y un soplo de mezcal. Centro denso, borde quebradizo.</p>
+                <p class="mt-5 font-display text-2xl text-gold">$175 <span class="font-sans text-xs tracking-wider text-cream/50">MXN</span></p>
+              </div>
+            </article>
+
+            <article class="flex h-full flex-col overflow-hidden rounded-3xl border border-cream/10 bg-mahogany">
+              <div class="relative h-52 bg-[radial-gradient(circle_at_30%_20%,#6a4520,#1C140F_55%,#0D0A08)]">
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=75" alt="Helado servido en copa con miel" class="card-photo absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" onerror="this.remove()">
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 class="font-display text-2xl">Maíz Helado</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-cream/70">Helado de maíz tostado, miel de agave y un polvo suave de chile.</p>
+                <p class="mt-5 font-display text-2xl text-gold">$155 <span class="font-sans text-xs tracking-wider text-cream/50">MXN</span></p>
+              </div>
+            </article>
+
+            <article class="flex h-full flex-col overflow-hidden rounded-3xl border border-cream/10 bg-mahogany">
+              <div class="relative h-52 bg-[radial-gradient(circle_at_30%_20%,#6a4520,#1C140F_55%,#0D0A08)]">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=75" alt="Postre de chocolate y naranja en plato de porcelana" class="card-photo absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" onerror="this.remove()">
+              </div>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-[11px] uppercase tracking-wider text-gold">Recomendado del Chef</span>
+                </div>
+                <h3 class="mt-3 font-display text-2xl">Soufflé de Naranja Nocturna</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-cream/70">Chocolate oscuro, naranja confitada y un centro que se abre en la mesa. Se pide al sentarse.</p>
+                <p class="mt-5 font-display text-2xl text-gold">$190 <span class="font-sans text-xs tracking-wider text-cream/50">MXN</span></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra -->
+    <section id="barra" class="scroll-mt-28 border-y border-cream/10 bg-mahogany/40 px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="barra-titulo">
+      <div class="mx-auto max-w-6xl">
+        <p class="text-[11px] uppercase tracking-[0.32em] text-gold">02 — Barra &amp; coctelería</p>
+        <h2 id="barra-titulo" class="mt-3 max-w-3xl font-display text-4xl leading-tight sm:text-6xl">Clásicos de siempre. Alquimia de la casa.</h2>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-cream/70 sm:text-base">Destilados ahumados, infusiones botánicas y mezcal artesanal conviven con las copas que ya conoces. Cada trago indica su perfil de sabor.</p>
+
+        <div class="mt-12 grid gap-8 lg:grid-cols-2">
+          <article class="overflow-hidden rounded-3xl border border-cream/10 bg-night/50">
+            <div class="relative h-56 bg-[radial-gradient(circle_at_70%_20%,#8a5a20,#1C140F_50%,#0D0A08)]">
+              <img src="https://images.unsplash.com/photo-1574096079513-d8259312b785?auto=format&fit=crop&w=1400&q=75" alt="Cóctel clásico en vaso bajo, con naranja y hielo" class="absolute inset-0 h-full w-full object-cover opacity-90" loading="lazy" onerror="this.remove()">
+              <div class="absolute inset-0 bg-gradient-to-t from-night via-night/20 to-transparent"></div>
+              <h3 class="absolute bottom-5 left-5 font-display text-3xl">Clásicos de Siempre</h3>
+            </div>
+            <ul class="divide-y divide-cream/10 px-5 sm:px-6">
+              <li class="py-5">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h4 class="font-display text-xl">Old Fashioned de la Casa</h4>
+                  <p class="shrink-0 font-display text-lg text-gold">$195</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/70">Bourbon, amargo de cacao, azúcar de piloncillo y óleo de naranja.</p>
+                <p class="mt-3 flex flex-wrap gap-2 text-[11px] uppercase tracking-wider text-gold/90"><span class="rounded-full border border-gold/30 px-2 py-1">Amaderado</span><span class="rounded-full border border-gold/30 px-2 py-1">Seco</span></p>
+              </li>
+              <li class="py-5">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h4 class="font-display text-xl">Negroni Nocturno</h4>
+                  <p class="shrink-0 font-display text-lg text-gold">$185</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/70">Ginebra, Campari, vermut rosso y corteza flameada.</p>
+                <p class="mt-3 flex flex-wrap gap-2 text-[11px] uppercase tracking-wider text-gold/90"><span class="rounded-full border border-gold/30 px-2 py-1">Amargo</span><span class="rounded-full border border-gold/30 px-2 py-1">Herbal</span></p>
+              </li>
+              <li class="py-5">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h4 class="font-display text-xl">Daiquirí de Lima Real</h4>
+                  <p class="shrink-0 font-display text-lg text-gold">$175</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/70">Ron blanco, lima fresca y azúcar de caña. Corto, frío, sin adorno de más.</p>
+                <p class="mt-3 flex flex-wrap gap-2 text-[11px] uppercase tracking-wider text-gold/90"><span class="rounded-full border border-gold/30 px-2 py-1">Cítrico</span><span class="rounded-full border border-gold/30 px-2 py-1">Seco</span></p>
+              </li>
+              <li class="py-5">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h4 class="font-display text-xl">Manhattan de Centeno</h4>
+                  <p class="shrink-0 font-display text-lg text-gold">$205</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/70">Whisky de centeno, vermut dulce, amargo aromático y cereza.</p>
+                <p class="mt-3 flex flex-wrap gap-2 text-[11px] uppercase tracking-wider text-gold/90"><span class="rounded-full border border-gold/30 px-2 py-1">Especiado</span><span class="rounded-full border border-gold/30 px-2 py-1">Seco</span></p>
+              </li>
+            </ul>
+          </article>
+
+          <article class="overflow-hidden rounded-3xl border border-gold/20 bg-night/50 shadow-glow">
+            <div class="relative h-56 bg-[radial-gradient(circle_at_20%_20%,#5c3b22,#1C140F_55%,#0D0A08)]">
+              <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=1400&q=75" alt="Destilado ámbar en vaso, luz baja de barra" class="absolute inset-0 h-full w-full object-cover opacity-80" loading="lazy" onerror="this.remove()">
+              <div class="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent"></div>
+              <h3 class="absolute bottom-5 left-5 right-5 font-display text-3xl">Alquimia de la Casa <span class="block font-sans text-xs font-medium uppercase tracking-[0.22em] text-gold">Poco comunes</span></h3>
+            </div>
+            <ul class="divide-y divide-cream/10 px-5 sm:px-6">
+              <li class="py-5">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h4 class="font-display text-xl">Humo de Agave</h4>
+                  <p class="shrink-0 font-display text-lg text-gold">$230</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/70">Mezcal artesanal, piña ahumada a la brasa, sal de gusano y cítrico verde.</p>
+                <p class="mt-3 flex flex-wrap gap-2 text-[11px] uppercase tracking-wider text-gold/90"><span class="rounded-full border border-gold/30 px-2 py-1">Ahumado</span><span class="rounded-full border border-gold/30 px-2 py-1">Mineral</span></p>
+              </li>
+              <li class="py-5">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h4 class="font-display text-xl">Corteza</h4>
+                  <p class="shrink-0 font-display text-lg text-gold">$220</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/70">Ginebra botánica infusionada, nibs de cacao, haba tonka y piel de naranja.</p>
+                <p class="mt-3 flex flex-wrap gap-2 text-[11px] uppercase tracking-wider text-gold/90"><span class="rounded-full border border-gold/30 px-2 py-1">Amaderado</span><span class="rounded-full border border-gold/30 px-2 py-1">Dulce seco</span></p>
+              </li>
+              <li class="py-5">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h4 class="font-display text-xl">Brasa Sour</h4>
+                  <p class="shrink-0 font-display text-lg text-gold">$215</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/70">Whisky ahumado, limón a la parrilla, clara de huevo y miel de chile.</p>
+                <p class="mt-3 flex flex-wrap gap-2 text-[11px] uppercase tracking-wider text-gold/90"><span class="rounded-full border border-gold/30 px-2 py-1">Ahumado</span><span class="rounded-full border border-gold/30 px-2 py-1">Cítrico</span></p>
+              </li>
+              <li class="py-5">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h4 class="font-display text-xl">Velo de Jamaica</h4>
+                  <p class="shrink-0 font-display text-lg text-gold">$210</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/70">Tequila reposado, infusión de jamaica, pimienta negra y un toque de burbuja seca.</p>
+                <p class="mt-3 flex flex-wrap gap-2 text-[11px] uppercase tracking-wider text-gold/90"><span class="rounded-full border border-gold/30 px-2 py-1">Floral</span><span class="rounded-full border border-gold/30 px-2 py-1">Seco</span></p>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jazz y piano -->
+    <section id="jazz" class="scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="jazz-titulo">
+      <div class="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="text-[11px] uppercase tracking-[0.32em] text-gold">03 — Ambiente, jazz &amp; piano</p>
+          <h2 id="jazz-titulo" class="mt-3 font-display text-4xl leading-tight sm:text-5xl">La noche baja la voz. El piano no.</h2>
+          <p class="mt-5 text-sm leading-relaxed text-cream/75 sm:text-base">Madera oscura, copas bajas y un piano que no acompaña la cena: la dirige. Cada noche hay música en vivo, cerca, sin escenario de estadio. Si vienes a escuchar, pide la mesa frente al piano.</p>
+          <figure class="mt-8 overflow-hidden rounded-3xl border border-cream/10">
+            <div class="relative h-72 bg-[radial-gradient(circle_at_50%_30%,#3d2a1c,#0D0A08)]">
+              <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=1400&q=75" alt="Piano de cola en un salón con luz cálida y baja" class="absolute inset-0 h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+            </div>
+            <figcaption class="bg-mahogany px-5 py-4 text-sm text-cream/70">El piano residente abre la sala entre martes y miércoles. El fin de semana crece el conjunto.</figcaption>
+          </figure>
+          <a href="#reservas" data-reserve data-service="cena" data-zone="piano" class="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/40 px-5 py-3 text-sm font-semibold text-gold transition hover:bg-amber hover:text-night">
+            Reservar mesa cerca del escenario <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="overflow-hidden rounded-3xl border border-cream/10">
+            <div class="relative h-44 bg-[radial-gradient(circle_at_80%_20%,#6a3d28,#0D0A08)]">
+              <img src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?auto=format&fit=crop&w=1400&q=75" alt="Conjunto de jazz tocando en un club íntimo" class="absolute inset-0 h-full w-full object-cover opacity-80" loading="lazy" onerror="this.remove()">
+              <div class="absolute inset-0 bg-gradient-to-r from-night via-night/70 to-transparent"></div>
+              <p class="absolute bottom-4 left-5 text-xs uppercase tracking-[0.28em] text-gold">Cartelera semanal</p>
+            </div>
+            <ol class="divide-y divide-cream/10 bg-mahogany/80">
+              <li data-days="1" class="schedule px-5 py-4 sm:px-6">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-cream/45">Lunes</p>
+                <div class="mt-1 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-display text-2xl">El piano descansa</h3>
+                  <p class="text-sm text-cream/50">Salón cerrado</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/65">Solo eventos privados, con reserva previa.</p>
+              </li>
+              <li data-days="2,3" class="schedule px-5 py-4 sm:px-6">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-cream/45">Martes y miércoles · Pianista residente</p>
+                <div class="mt-1 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-display text-2xl">Elena Voss</h3>
+                  <p class="text-sm text-gold">21:00 hrs</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/65">Estándares y piezas propias. La mesa frente al piano es la mejor butaca.</p>
+              </li>
+              <li data-days="4" class="schedule px-5 py-4 sm:px-6">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-cream/45">Jueves · Cuarteto de jazz</p>
+                <div class="mt-1 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-display text-2xl">Cuarteto Brasa</h3>
+                  <p class="text-sm text-gold">21:30 hrs</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/65">Jazz de cámara, metales suaves y contrabajo cerca del comedor.</p>
+              </li>
+              <li data-days="5" class="schedule px-5 py-4 sm:px-6">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-cream/45">Viernes · Noche de vinilos</p>
+                <div class="mt-1 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-display text-2xl">Noche de Vinilos</h3>
+                  <p class="text-sm text-gold">22:00 hrs</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/65">Selección en vivo, de soul a jazz modal. La barra se queda despierta.</p>
+              </li>
+              <li data-days="6" class="schedule px-5 py-4 sm:px-6">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-cream/45">Sábado · Invitados</p>
+                <div class="mt-1 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-display text-2xl">Trío de jazz</h3>
+                  <p class="text-sm text-gold">21:00 hrs</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/65">Rotación de la casa. Pregunta al llegar quién toma el piano.</p>
+              </li>
+              <li data-days="0" class="schedule px-5 py-4 sm:px-6">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-cream/45">Domingo · Sesión íntima</p>
+                <div class="mt-1 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-display text-2xl">Piano solo</h3>
+                  <p class="text-sm text-gold">20:30 hrs</p>
+                </div>
+                <p class="mt-1 text-sm text-cream/65">Sin prisa. La sala abre un poco antes y cierra con la última nota.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservas -->
+    <section id="reservas" class="scroll-mt-28 px-4 pb-20 sm:px-6 sm:pb-28" aria-labelledby="reservas-titulo">
+      <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="text-[11px] uppercase tracking-[0.32em] text-gold">04 — Reservas</p>
+          <h2 id="reservas-titulo" class="mt-3 font-display text-4xl leading-tight sm:text-5xl">Aparta la luz de tu mesa.</h2>
+          <p class="mt-5 text-sm leading-relaxed text-cream/75 sm:text-base">Cena y cócteles, solo barra, o el salón para una celebración. Elige zona, hora y cuántos vienen. Al confirmar, generamos tu código.</p>
+          <ul class="mt-8 space-y-4 text-sm text-cream/70">
+            <li class="flex gap-3"><i class="fa-solid fa-clock mt-0.5 text-gold" aria-hidden="true"></i><span>Martes a jueves, de 18:00 a 01:00. Viernes y sábado, hasta las 02:30.</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-music mt-0.5 text-gold" aria-hidden="true"></i><span>Los lunes el comedor descansa. Los eventos privados sí pueden reservarse.</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-location-dot mt-0.5 text-gold" aria-hidden="true"></i><span>Calle del Ámbar 18, Roma Norte. Llega con tu código.</span></li>
+          </ul>
+        </div>
+
+        <form id="reserva-form" class="rounded-3xl border border-cream/10 bg-mahogany p-5 shadow-glow sm:p-8 lg:col-span-8" novalidate>
+          <fieldset>
+            <legend class="text-sm font-semibold text-cream">Tipo de servicio</legend>
+            <div class="mt-3 grid gap-3 sm:grid-cols-3">
+              <label class="block cursor-pointer">
+                <input class="peer sr-only" type="radio" name="servicio" value="cena" checked>
+                <span class="choice block h-full rounded-2xl border border-cream/15 bg-night/50 p-4 transition peer-checked:border-gold peer-checked:bg-amber/10 peer-checked:shadow-glow peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
+                  <span class="block text-sm font-semibold">Cena &amp; Cócteles</span>
+                  <span class="mt-1 block text-xs leading-relaxed text-cream/60">Mesa, carta y barra</span>
+                </span>
+              </label>
+              <label class="block cursor-pointer">
+                <input class="peer sr-only" type="radio" name="servicio" value="barra">
+                <span class="choice block h-full rounded-2xl border border-cream/15 bg-night/50 p-4 transition peer-checked:border-gold peer-checked:bg-amber/10 peer-checked:shadow-glow peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
+                  <span class="block text-sm font-semibold">Solo Barra</span>
+                  <span class="mt-1 block text-xs leading-relaxed text-cream/60">Copas, sin mesa de comedor</span>
+                </span>
+              </label>
+              <label class="block cursor-pointer">
+                <input class="peer sr-only" type="radio" name="servicio" value="privado">
+                <span class="choice block h-full rounded-2xl border border-cream/15 bg-night/50 p-4 transition peer-checked:border-gold peer-checked:bg-amber/10 peer-checked:shadow-glow peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
+                  <span class="block text-sm font-semibold">Evento Privado / Celebración</span>
+                  <span class="mt-1 block text-xs leading-relaxed text-cream/60">El salón para los tuyos</span>
+                </span>
+              </label>
+            </div>
+            <p id="err-servicio" class="mt-2 text-sm text-[#F0C2B0]" hidden></p>
+          </fieldset>
+
+          <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="nombre" class="text-sm font-semibold">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required class="field mt-2 w-full rounded-xl border border-cream/15 bg-night/60 px-4 py-3 text-cream outline-none transition placeholder:text-cream/30 focus:border-gold focus:ring-2 focus:ring-gold/30" placeholder="María Soler">
+              <p id="err-nombre" class="mt-2 text-sm text-[#F0C2B0]" hidden></p>
+            </div>
+            <div>
+              <label for="telefono" class="text-sm font-semibold">Teléfono</label>
+              <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required class="field mt-2 w-full rounded-xl border border-cream/15 bg-night/60 px-4 py-3 text-cream outline-none transition placeholder:text-cream/30 focus:border-gold focus:ring-2 focus:ring-gold/30" placeholder="55 4812 0936">
+              <p id="err-telefono" class="mt-2 text-sm text-[#F0C2B0]" hidden></p>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <label for="correo" class="text-sm font-semibold">Correo</label>
+            <input id="correo" name="correo" type="email" autocomplete="email" inputmode="email" required class="field mt-2 w-full rounded-xl border border-cream/15 bg-night/60 px-4 py-3 text-cream outline-none transition placeholder:text-cream/30 focus:border-gold focus:ring-2 focus:ring-gold/30" placeholder="tu@correo.com">
+            <p id="err-correo" class="mt-2 text-sm text-[#F0C2B0]" hidden></p>
+          </div>
+
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="fecha" class="text-sm font-semibold">Fecha</label>
+              <input id="fecha" name="fecha" type="date" required class="field mt-2 w-full rounded-xl border border-cream/15 bg-night/60 px-4 py-3 text-cream outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30">
+              <p id="err-fecha" class="mt-2 text-sm text-[#F0C2B0]" hidden></p>
+            </div>
+            <div>
+              <label for="hora" class="text-sm font-semibold">Hora</label>
+              <select id="hora" name="hora" required disabled class="field mt-2 w-full rounded-xl border border-cream/15 bg-night/60 px-4 py-3 text-cream outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30">
+                <option value="">Elige primero una fecha</option>
+              </select>
+              <p id="err-hora" class="mt-2 text-sm text-[#F0C2B0]" hidden></p>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <label for="personas" class="text-sm font-semibold">Número de personas</label>
+            <input id="personas" name="personas" type="number" inputmode="numeric" min="1" max="12" value="2" required class="field mt-2 w-full rounded-xl border border-cream/15 bg-night/60 px-4 py-3 text-cream outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30">
+            <p id="hint-personas" class="mt-2 text-xs text-cream/50">De 1 a 12 personas.</p>
+            <p id="err-personas" class="mt-2 text-sm text-[#F0C2B0]" hidden></p>
+          </div>
+
+          <fieldset id="zona-fieldset" class="mt-5">
+            <legend class="text-sm font-semibold">Preferencia de zona</legend>
+            <div class="mt-3 grid gap-3 sm:grid-cols-3">
+              <label class="block cursor-pointer">
+                <input class="peer sr-only" type="radio" name="zona" value="piano">
+                <span class="choice block h-full rounded-2xl border border-cream/15 bg-night/50 p-4 transition peer-checked:border-gold peer-checked:bg-amber/10 peer-checked:shadow-glow peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
+                  <span class="block text-sm font-semibold">Frente al piano</span>
+                  <span class="mt-1 block text-xs leading-relaxed text-cream/60">Junto al escenario</span>
+                </span>
+              </label>
+              <label class="block cursor-pointer">
+                <input class="peer sr-only" type="radio" name="zona" value="salon">
+                <span class="choice block h-full rounded-2xl border border-cream/15 bg-night/50 p-4 transition peer-checked:border-gold peer-checked:bg-amber/10 peer-checked:shadow-glow peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
+                  <span class="block text-sm font-semibold">Salón madera</span>
+                  <span class="mt-1 block text-xs leading-relaxed text-cream/60">Comedor íntimo, luz baja</span>
+                </span>
+              </label>
+              <label class="block cursor-pointer">
+                <input class="peer sr-only" type="radio" name="zona" value="barra">
+                <span class="choice block h-full rounded-2xl border border-cream/15 bg-night/50 p-4 transition peer-checked:border-gold peer-checked:bg-amber/10 peer-checked:shadow-glow peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
+                  <span class="block text-sm font-semibold">Barra</span>
+                  <span class="mt-1 block text-xs leading-relaxed text-cream/60">Frente a la coctelería</span>
+                </span>
+              </label>
+            </div>
+            <p id="err-zona" class="mt-2 text-sm text-[#F0C2B0]" hidden></p>
+          </fieldset>
+
+          <div class="mt-5">
+            <label for="comentarios" class="text-sm font-semibold">Comentarios</label>
+            <textarea id="comentarios" name="comentarios" rows="4" maxlength="400" class="field mt-2 w-full resize-y rounded-xl border border-cream/15 bg-night/60 px-4 py-3 text-cream outline-none transition placeholder:text-cream/30 focus:border-gold focus:ring-2 focus:ring-gold/30" placeholder="Alergias, celebración, o la canción que te gustaría escuchar…"></textarea>
+            <p id="contador-comentarios" class="mt-2 text-xs text-cream/45">0 / 400</p>
+            <p id="err-comentarios" class="mt-2 text-sm text-[#F0C2B0]" hidden></p>
+          </div>
+
+          <button type="submit" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber px-6 py-3.5 text-sm font-semibold text-night transition hover:bg-gold hover:shadow-glow">
+            Confirmar reserva <i class="fa-solid fa-fire text-xs" aria-hidden="true"></i>
+          </button>
+          <p class="mt-3 text-center text-xs leading-relaxed text-cream/45">Presenta el código al llegar. La solicitud se confirma en este momento, en tu navegador.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cream/10 bg-mahogany px-4 py-14 sm:px-6">
+    <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="font-display text-3xl">Nocturno <span class="italic text-gold">&amp; Brasa</span></p>
+        <p class="mt-3 text-sm leading-relaxed text-cream/65">Speakeasy de alta cocina, calle de autor y jazz. La luz es ámbar. El fuego, lento.</p>
+        <ul class="mt-5 flex gap-3">
+          <li><a href="https://instagram.com/nocturnoybrasa" target="_blank" rel="noopener noreferrer" class="grid h-10 w-10 place-items-center rounded-full border border-cream/15 text-cream transition hover:border-gold hover:text-gold" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+          <li><a href="https://facebook.com/nocturnoybrasa" target="_blank" rel="noopener noreferrer" class="grid h-10 w-10 place-items-center rounded-full border border-cream/15 text-cream transition hover:border-gold hover:text-gold" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+          <li><a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="grid h-10 w-10 place-items-center rounded-full border border-cream/15 text-cream transition hover:border-gold hover:text-gold" aria-label="Música en Spotify"><i class="fa-brands fa-spotify" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-xs uppercase tracking-[0.24em] text-gold">Horarios nocturnos</h2>
+        <ul class="mt-4 space-y-2 text-sm text-cream/75">
+          <li class="flex justify-between gap-4"><span>Lunes</span><span>Cerrado</span></li>
+          <li class="flex justify-between gap-4"><span>Martes a jueves</span><span>18:00 – 01:00</span></li>
+          <li class="flex justify-between gap-4"><span>Viernes y sábado</span><span>18:00 – 02:30</span></li>
+          <li class="flex justify-between gap-4"><span>Domingo</span><span>17:00 – 00:00</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-xs uppercase tracking-[0.24em] text-gold">Visítanos</h2>
+        <address class="mt-4 space-y-3 text-sm not-italic text-cream/75">
+          <p class="flex gap-2"><i class="fa-solid fa-location-dot mt-1 text-gold" aria-hidden="true"></i><span>Calle del Ámbar 18<br>Col. Roma Norte<br>Ciudad de México</span></p>
+          <p><a class="inline-flex items-center gap-2 hover:text-gold" href="tel:+525548120936"><i class="fa-solid fa-phone text-gold" aria-hidden="true"></i> +52 55 4812 0936</a></p>
+          <p><a class="inline-flex items-center gap-2 hover:text-gold" href="mailto:reservas@nocturnoybrasa.mx"><i class="fa-solid fa-envelope text-gold" aria-hidden="true"></i> reservas@nocturnoybrasa.mx</a></p>
+        </address>
+      </div>
+      <div>
+        <h2 class="text-xs uppercase tracking-[0.24em] text-gold">Ubicación</h2>
+        <a href="https://www.google.com/maps/search/?api=1&query=Calle+del+Ambar+18+Roma+Norte+Ciudad+de+Mexico" target="_blank" rel="noopener noreferrer" class="group relative mt-4 block h-52 overflow-hidden rounded-2xl border border-gold/20 bg-night" aria-label="Abrir la ubicación en el mapa">
+          <span class="absolute inset-0 opacity-70" style="background-image: linear-gradient(rgba(217,155,38,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(217,155,38,0.16) 1px, transparent 1px); background-size: 28px 28px;"></span>
+          <span class="absolute left-0 top-1/2 h-px w-full -rotate-6 bg-gold/30"></span>
+          <span class="absolute left-1/3 top-0 h-full w-px bg-gold/20"></span>
+          <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full text-3xl text-gold drop-shadow"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+          <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night to-transparent p-4 text-sm">Cómo llegar · Roma Norte</span>
+        </a>
+      </div>
+    </div>
+    <div class="mx-auto mt-12 flex max-w-6xl flex-col gap-3 border-t border-cream/10 pt-6 text-xs text-cream/45 sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 Nocturno &amp; Brasa. Speakeasy de brasa y jazz.</p>
+      <a href="#inicio" class="hover:text-gold">Volver arriba</a>
+    </div>
+  </footer>
+
+  <!-- Confirmación de reserva -->
+  <div id="modal-reserva" class="fixed inset-0 z-[70] hidden items-end justify-center bg-night/75 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="sheet max-h-[90svh] w-full max-w-lg overflow-y-auto rounded-3xl border border-gold/30 bg-mahogany shadow-glow" tabindex="-1">
+      <div class="border-b border-dashed border-gold/30 px-6 py-6 sm:px-8">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-gold">Código de reserva</p>
+        <h2 id="modal-titulo" class="mt-2 font-display text-3xl">Mesa confirmada</h2>
+        <p class="mt-2 text-sm text-cream/70">Te guardamos un lugar bajo la luz ámbar. Presenta este código al llegar.</p>
+        <p id="codigo-reserva" class="mt-5 font-display text-4xl tracking-wide text-gold sm:text-5xl">NB-0000-XX</p>
+        <button type="button" id="copiar-codigo" class="mt-4 text-sm text-cream/70 underline-offset-4 hover:text-gold hover:underline">Copiar código</button>
+      </div>
+      <dl class="grid gap-3 px-6 py-6 text-sm sm:px-8">
+        <div class="flex justify-between gap-4"><dt class="text-cream/50">Nombre</dt><dd id="sum-nombre" class="text-right"></dd></div>
+        <div class="flex justify-between gap-4"><dt class="text-cream/50">Servicio</dt><dd id="sum-servicio" class="text-right"></dd></div>
+        <div class="flex justify-between gap-4"><dt class="text-cream/50">Fecha</dt><dd id="sum-fecha" class="text-right"></dd></div>
+        <div class="flex justify-between gap-4"><dt class="text-cream/50">Hora</dt><dd id="sum-hora" class="text-right"></dd></div>
+        <div class="flex justify-between gap-4"><dt class="text-cream/50">Personas</dt><dd id="sum-personas" class="text-right"></dd></div>
+        <div class="flex justify-between gap-4"><dt class="text-cream/50">Zona</dt><dd id="sum-zona" class="text-right"></dd></div>
+        <div id="sum-nota-fila" class="hidden border-t border-cream/10 pt-3"><dt class="text-cream/50">Nota</dt><dd id="sum-nota" class="mt-1 text-cream/80"></dd></div>
+      </dl>
+      <div class="px-6 pb-6 sm:px-8">
+        <button type="button" data-cerrar class="w-full rounded-full bg-cream py-3 text-sm font-semibold text-night transition hover:bg-gold">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const navbar = document.getElementById("navbar");
+      const menu = document.getElementById("menu-movil");
+      const form = document.getElementById("reserva-form");
+      const fecha = document.getElementById("fecha");
+      const hora = document.getElementById("hora");
+      const personas = document.getElementById("personas");
+      const comentarios = document.getElementById("comentarios");
+      const modal = document.getElementById("modal-reserva");
+      const sheet = modal.querySelector(".sheet");
+      let ultimoFoco = null;
+
+      const SERVICIO = {
+        cena: "Cena & Cócteles",
+        barra: "Solo Barra",
+        privado: "Evento Privado / Celebración"
+      };
+      const ZONA = {
+        piano: "Frente al piano",
+        salon: "Salón madera",
+        barra: "Barra"
+      };
+      const PROGRAMA = {
+        0: "Hoy: piano solo, sesión íntima — 20:30 hrs.",
+        1: "Hoy el salón descansa. El piano vuelve mañana a las 21:00 hrs.",
+        2: "Hoy: Elena Voss, pianista residente — 21:00 hrs.",
+        3: "Hoy: Elena Voss, pianista residente — 21:00 hrs.",
+        4: "Hoy: Cuarteto Brasa — 21:30 hrs.",
+        5: "Hoy: Noche de Vinilos — 22:00 hrs.",
+        6: "Hoy: trío de jazz invitado — 21:00 hrs."
+      };
+
+      /* ---------- Utilidades de fecha (hora local) ---------- */
+      function isoLocal(date) {
+        const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+        return local.toISOString().slice(0, 10);
+      }
+      function hoyISO() { return isoLocal(new Date()); }
+      function sumarDias(iso, dias) {
+        const d = new Date(iso + "T12:00:00");
+        d.setDate(d.getDate() + dias);
+        return isoLocal(d);
+      }
+      function diaDe(iso) { return new Date(iso + "T12:00:00").getDay(); }
+      function fechaLegible(iso) {
+        return new Date(iso + "T12:00:00").toLocaleDateString("es-MX", {
+          weekday: "long", day: "numeric", month: "long"
+        });
+      }
+
+      function servicioElegido() {
+        return form.querySelector('input[name="servicio"]:checked')?.value || "";
+      }
+      function zonaElegida() {
+        return form.querySelector('input[name="zona"]:checked')?.value || "";
+      }
+
+      /* Horarios reales del salón. Lunes cerrado, salvo evento privado. */
+      function horarios(servicio, dia) {
+        if (servicio !== "privado" && dia === 1) return [];
+        if (servicio === "cena") {
+          if (dia === 0) return ["17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"];
+          if (dia === 5 || dia === 6) return ["18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30"];
+          return ["18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00"];
+        }
+        if (servicio === "barra") {
+          if (dia === 0) return ["17:30", "18:30", "19:30", "20:30", "21:30", "22:30", "23:00"];
+          if (dia === 5 || dia === 6) return ["19:00", "20:00", "21:00", "22:00", "23:00", "00:00", "00:30", "01:00"];
+          return ["18:30", "19:30", "20:30", "21:30", "22:30", "23:30", "00:00"];
+        }
+        if (dia === 0) return ["17:00", "18:00", "19:00", "20:00"];
+        if (dia === 1) return ["18:00", "19:00", "20:00"];
+        return ["18:00", "19:00", "20:00", "21:00"];
+      }
+
+      function cupo(servicio) {
+        if (servicio === "privado") return { min: 8, max: 40 };
+        if (servicio === "barra") return { min: 1, max: 8 };
+        return { min: 1, max: 12 };
+      }
+
+      function marcarError(id, mensaje) {
+        const nodo = document.getElementById(id);
+        nodo.textContent = mensaje || "";
+        nodo.hidden = !mensaje;
+      }
+
+      function refrescarHoras() {
+        const previo = hora.value;
+        const servicio = servicioElegido();
+        const lista = fecha.value && servicio ? horarios(servicio, diaDe(fecha.value)) : [];
+        hora.replaceChildren();
+        const vacio = document.createElement("option");
+        vacio.value = "";
+        if (!fecha.value) vacio.textContent = "Elige primero una fecha";
+        else if (!lista.length) vacio.textContent = "Sin horario este día";
+        else vacio.textContent = "Elige una hora";
+        hora.appendChild(vacio);
+        lista.forEach(function (slot) {
+          const opcion = document.createElement("option");
+          opcion.value = slot;
+          opcion.textContent = slot + " hrs";
+          hora.appendChild(opcion);
+        });
+        hora.disabled = lista.length === 0;
+        if (lista.indexOf(previo) !== -1) hora.value = previo;
+      }
+
+      function refrescarCupo() {
+        const limites = cupo(servicioElegido());
+        personas.min = String(limites.min);
+        personas.max = String(limites.max);
+        const hint = document.getElementById("hint-personas");
+        hint.textContent = servicioElegido() === "privado"
+          ? "Eventos privados: de " + limites.min + " a " + limites.max + " personas."
+          : "De " + limites.min + " a " + limites.max + " personas.";
+      }
+
+      /* ---------- Navbar ---------- */
+      function alScroll() {
+        navbar.classList.toggle("is-scrolled", window.scrollY > 8);
+      }
+      alScroll();
+      window.addEventListener("scroll", alScroll, { passive: true });
+
+      menu.addEventListener("toggle", function () {
+        menu.querySelector(".icon-open").classList.toggle("hidden", menu.open);
+        menu.querySelector(".icon-close").classList.toggle("hidden", !menu.open);
+      });
+      menu.querySelectorAll("a").forEach(function (enlace) {
+        enlace.addEventListener("click", function () { menu.open = false; });
+      });
+
+      const enlaces = document.querySelectorAll("[data-nav]");
+      const secciones = Array.prototype.map.call(enlaces, function (enlace) {
+        return document.querySelector(enlace.getAttribute("href"));
+      }).filter(Boolean);
+      const unicas = secciones.filter(function (seccion, i) { return secciones.indexOf(seccion) === i; });
+      if ("IntersectionObserver" in window) {
+        const observador = new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (entrada) {
+            if (!entrada.isIntersecting) return;
+            enlaces.forEach(function (enlace) {
+              const activo = enlace.getAttribute("href") === "#" + entrada.target.id;
+              enlace.classList.toggle("text-gold", activo);
+              if (activo) enlace.setAttribute("aria-current", "true");
+              else enlace.removeAttribute("aria-current");
+            });
+          });
+        }, { rootMargin: "-45% 0px -45% 0px", threshold: 0.01 });
+        unicas.forEach(function (seccion) { observador.observe(seccion); });
+      }
+
+      /* ---------- Pestañas de la carta ---------- */
+      const tabs = Array.prototype.slice.call(document.querySelectorAll("[data-tab]"));
+      function abrirTab(nombre) {
+        tabs.forEach(function (tab) {
+          const activo = tab.dataset.tab === nombre;
+          tab.setAttribute("aria-selected", activo ? "true" : "false");
+          tab.tabIndex = activo ? 0 : -1;
+          tab.classList.toggle("border-amber", activo);
+          tab.classList.toggle("bg-amber", activo);
+          tab.classList.toggle("text-night", activo);
+          tab.classList.toggle("border-cream/15", !activo);
+          tab.classList.toggle("text-cream/80", !activo);
+        });
+        document.querySelectorAll("[data-panel]").forEach(function (panel) {
+          panel.hidden = panel.dataset.panel !== nombre;
+        });
+      }
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () { abrirTab(tab.dataset.tab); });
+      });
+      document.querySelector("[role='tablist']").addEventListener("keydown", function (evento) {
+        const indice = tabs.indexOf(document.activeElement);
+        if (indice < 0) return;
+        if (evento.key !== "ArrowRight" && evento.key !== "ArrowLeft") return;
+        evento.preventDefault();
+        const delta = evento.key === "ArrowRight" ? 1 : -1;
+        const siguiente = tabs[(indice + delta + tabs.length) % tabs.length];
+        siguiente.focus();
+        abrirTab(siguiente.dataset.tab);
+      });
+
+      /* ---------- Cartelera de hoy ---------- */
+      const hoy = new Date().getDay();
+      document.getElementById("programa-hoy").textContent = PROGRAMA[hoy];
+      if (hoy === 1) {
+        document.getElementById("badge-vivo").textContent = "Lunes de descanso · El piano vuelve mañana a las 21:00 hrs";
+        document.querySelector(".live-dot").classList.remove("live-dot");
+      }
+      document.querySelectorAll("[data-days]").forEach(function (fila) {
+        const dias = fila.dataset.days.split(",").map(Number);
+        if (dias.indexOf(hoy) === -1) return;
+        fila.classList.add("is-today");
+        const marca = document.createElement("span");
+        marca.className = "ml-2 rounded-full bg-amber px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-night";
+        marca.textContent = "Hoy";
+        fila.querySelector("p").appendChild(marca);
+      });
+
+      /* ---------- Atajos hacia el formulario ---------- */
+      document.querySelectorAll("[data-reserve]").forEach(function (boton) {
+        boton.addEventListener("click", function () {
+          if (boton.dataset.service) {
+            const radio = form.querySelector('input[name="servicio"][value="' + boton.dataset.service + '"]');
+            if (radio) radio.checked = true;
+          }
+          if (boton.dataset.zone) {
+            const radio = form.querySelector('input[name="zona"][value="' + boton.dataset.zone + '"]');
+            if (radio) radio.checked = true;
+          }
+          refrescarCupo();
+          refrescarHoras();
+        });
+      });
+
+      /* ---------- Formulario ---------- */
+      fecha.min = hoyISO();
+      fecha.max = sumarDias(hoyISO(), 90);
+      refrescarCupo();
+      form.querySelectorAll('input[name="servicio"]').forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          refrescarCupo();
+          refrescarHoras();
+        });
+      });
+      fecha.addEventListener("change", refrescarHoras);
+      comentarios.addEventListener("input", function () {
+        document.getElementById("contador-comentarios").textContent = comentarios.value.length + " / 400";
+      });
+
+      function validar() {
+        let primero = null;
+        function fallar(campo, idError, mensaje) {
+          marcarError(idError, mensaje);
+          if (campo) campo.setAttribute("aria-invalid", "true");
+          if (!primero) primero = campo;
+        }
+        function limpiar(campo, idError) {
+          marcarError(idError, "");
+          if (campo) campo.removeAttribute("aria-invalid");
+        }
+
+        const nombre = document.getElementById("nombre");
+        const telefono = document.getElementById("telefono");
+        const correo = document.getElementById("correo");
+        const zonaField = document.getElementById("zona-fieldset");
+        const servicio = servicioElegido();
+        const zona = zonaElegida();
+        const limites = cupo(servicio);
+        const digitos = telefono.value.replace(/\D/g, "");
+        const correoOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.value.trim());
+        const nombreOk = /^[\p{L}\s'.-]{2,60}$/u.test(nombre.value.trim());
+        const personasNum = Number(personas.value);
+        const hoyValor = hoyISO();
+        const tope = sumarDias(hoyValor, 90);
+
+        if (!servicio) fallar(form.querySelector('input[name="servicio"]'), "err-servicio", "Elige el tipo de servicio.");
+        else limpiar(null, "err-servicio");
+
+        if (!nombreOk) fallar(nombre, "err-nombre", "Escribe el nombre de quien reserva.");
+        else limpiar(nombre, "err-nombre");
+
+        if (digitos.length < 10 || digitos.length > 15) fallar(telefono, "err-telefono", "Ingresa un teléfono de 10 a 15 dígitos.");
+        else limpiar(telefono, "err-telefono");
+
+        if (!correoOk) fallar(correo, "err-correo", "El correo no tiene un formato válido.");
+        else limpiar(correo, "err-correo");
+
+        if (!fecha.value) {
+          fallar(fecha, "err-fecha", "Elige una fecha.");
+        } else if (fecha.value < hoyValor) {
+          fallar(fecha, "err-fecha", "Esa fecha ya pasó.");
+        } else if (fecha.value > tope) {
+          fallar(fecha, "err-fecha", "Aceptamos reservas hasta con 90 días de anticipación.");
+        } else if (diaDe(fecha.value) === 1 && servicio !== "privado") {
+          fallar(fecha, "err-fecha", "Los lunes el salón está cerrado. Los eventos privados sí pueden reservarse.");
+        } else {
+          limpiar(fecha, "err-fecha");
+        }
+
+        if (!hora.value || hora.disabled) fallar(hora, "err-hora", "Elige una hora de servicio.");
+        else limpiar(hora, "err-hora");
+
+        if (!Number.isInteger(personasNum) || personasNum < limites.min || personasNum > limites.max) {
+          fallar(personas, "err-personas", "Indica entre " + limites.min + " y " + limites.max + " personas para este servicio.");
+        } else {
+          limpiar(personas, "err-personas");
+        }
+
+        if (!zona) {
+          fallar(form.querySelector('input[name="zona"]'), "err-zona", "Elige una zona: frente al piano, salón madera o barra.");
+          zonaField.setAttribute("aria-invalid", "true");
+        } else {
+          limpiar(null, "err-zona");
+          zonaField.removeAttribute("aria-invalid");
+        }
+
+        if (comentarios.value.length > 400) fallar(comentarios, "err-comentarios", "El comentario puede tener hasta 400 caracteres.");
+        else limpiar(comentarios, "err-comentarios");
+
+        if (primero && typeof primero.focus === "function") primero.focus();
+        return !primero;
+      }
+
+      function codigoReserva() {
+        const letras = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+        const numero = Math.floor(1000 + Math.random() * 9000);
+        const a = letras[Math.floor(Math.random() * letras.length)];
+        const b = letras[Math.floor(Math.random() * letras.length)];
+        return "NB-" + numero + "-" + a + b;
+      }
+
+      function abrirModal(datos) {
+        ultimoFoco = document.activeElement;
+        document.getElementById("codigo-reserva").textContent = datos.codigo;
+        document.getElementById("sum-nombre").textContent = datos.nombre;
+        document.getElementById("sum-servicio").textContent = datos.servicio;
+        document.getElementById("sum-fecha").textContent = datos.fecha;
+        document.getElementById("sum-hora").textContent = datos.hora;
+        document.getElementById("sum-personas").textContent = datos.personas;
+        document.getElementById("sum-zona").textContent = datos.zona;
+        const notaFila = document.getElementById("sum-nota-fila");
+        if (datos.nota) {
+          document.getElementById("sum-nota").textContent = datos.nota;
+          notaFila.classList.remove("hidden");
+        } else {
+          notaFila.classList.add("hidden");
+        }
+        modal.hidden = false;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.classList.add("overflow-hidden");
+        sheet.focus();
+      }
+
+      function cerrarModal() {
+        modal.hidden = true;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+        if (ultimoFoco && typeof ultimoFoco.focus === "function") ultimoFoco.focus();
+      }
+
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        if (!validar()) return;
+        const nota = comentarios.value.trim();
+        abrirModal({
+          codigo: codigoReserva(),
+          nombre: document.getElementById("nombre").value.trim(),
+          servicio: SERVICIO[servicioElegido()],
+          fecha: fechaLegible(fecha.value),
+          hora: hora.value + " hrs",
+          personas: String(Number(personas.value)),
+          zona: ZONA[zonaElegida()],
+          nota: nota
+        });
+        form.reset();
+        document.getElementById("contador-comentarios").textContent = "0 / 400";
+        refrescarCupo();
+        refrescarHoras();
+      });
+
+      modal.addEventListener("click", function (evento) {
+        if (evento.target === modal) cerrarModal();
+      });
+      modal.querySelectorAll("[data-cerrar]").forEach(function (boton) {
+        boton.addEventListener("click", cerrarModal);
+      });
+      document.addEventListener("keydown", function (evento) {
+        if (evento.key === "Escape" && !modal.hidden) cerrarModal();
+      });
+
+      document.getElementById("copiar-codigo").addEventListener("click", async function () {
+        const boton = document.getElementById("copiar-codigo");
+        const codigo = document.getElementById("codigo-reserva").textContent;
+        try {
+          await navigator.clipboard.writeText(codigo);
+          boton.textContent = "Código copiado";
+        } catch (error) {
+          boton.textContent = codigo;
+        }
+        window.setTimeout(function () { boton.textContent = "Copiar código"; }, 1800);
+      });
+    })();
+  </script>
+</body>
+</html>
